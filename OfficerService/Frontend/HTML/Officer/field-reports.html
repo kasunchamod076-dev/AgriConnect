@@ -1,0 +1,58 @@
+﻿<!-- page: Officer/dashboard.html -->
+<!-- Officer workspace: the original history, advice, new-advice markup. Edit this file once for both entry points. -->
+
+<!-- part: history -->
+<section id="history" aria-label="Review history" data-panel hidden>
+  <div class="heading">
+    <div>
+      <h2>Review history</h2>
+      <p>Your final decisions and suitability notes.</p>
+    </div>
+  </div>
+  <div class="stack" id="history-list"></div>
+</section>
+<!-- endpart -->
+
+<!-- part: advice -->
+<section id="advice" aria-label="District advice" data-panel hidden>
+  <div class="heading">
+    <div>
+      <h2>District advice</h2>
+      <p>Share practical recommendations with farmers in your district.</p>
+    </div>
+    <button type="button" data-open="new-advice">New advice</button>
+  </div>
+  <div class="stack" id="advice-list"></div>
+</section>
+<!-- endpart -->
+
+<!-- part: new-advice -->
+<dialog id="new-advice" aria-labelledby="new-advice-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="new-advice-title">Publish district advice</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <form method="post" class="entry" id="new-advice-form">
+    <label
+      >Title<input type="text" name="title" required maxlength="100" /></label
+    ><label class="wide"
+      >Recommendation<textarea
+        rows="3"
+        name="content"
+        maxlength="1000"
+        required
+      ></textarea>
+    </label>
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Publish advice</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->
