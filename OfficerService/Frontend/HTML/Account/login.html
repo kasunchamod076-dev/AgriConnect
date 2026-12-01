@@ -1,0 +1,61 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Agriculture officer sign in · AgriConnect</title>
+    <link rel="icon" href="/Assets/images/logo/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/CSS/main.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- include: Shared/layout.html#public-header -->
+    <main class="wrap" id="main">
+      <p id="notice" role="status" aria-live="polite" hidden></p>
+      <div class="login-layout">
+        <section class="login-intro">
+          <p class="eyebrow">Agriculture officer access</p>
+          <h1>Officer workspace</h1>
+          <p>
+            Review assigned farmer supply requests, verify supplier quotations
+            for compliance, and publish district advisories.
+          </p>
+          <hr />
+          <p>
+            Need help? <a href="/HTML/Shared/help.html">Open officer directory</a>.
+          </p>
+        </section>
+        <section class="login-card">
+          <form method="post" id="login-form">
+            <h2>Officer sign in</h2>
+            <label
+              >Email address<input
+                type="email"
+                name="email"
+                required
+                autocomplete="username" /></label
+            ><label
+              >Password<input
+                type="password"
+                name="password"
+                required
+                autocomplete="current-password"
+            /></label>
+            <p class="error" role="alert"></p>
+            <button type="submit">Sign in</button>
+          </form>
+          <hr />
+          <p>
+            New agriculture officer?
+            <button type="button" class="text-button" data-open="register">
+              Create an account
+            </button>
+          </p>
+        </section>
+      </div>
+      <!-- include: Account/register.html#register -->
+    </main>
+    <!-- include: Shared/layout.html#footer -->
+    <script type="module" src="/JavaScript/common/main.js"></script>
+  </body>
+</html>

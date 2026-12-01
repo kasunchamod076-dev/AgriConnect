@@ -1,0 +1,100 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Agriculture officer dashboard · AgriConnect</title>
+    <link rel="icon" href="/Assets/images/logo/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/CSS/main.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- include: Shared/layout.html#member-header -->
+    <main class="wrap" id="main">
+      <p id="notice" role="status" aria-live="polite" hidden></p>
+      <section class="mast">
+        <p class="eyebrow">Stakeholder workspace</p>
+        <h1>Agriculture officer dashboard</h1>
+        <p id="identity">
+          Review assigned requests and publish district advice.
+        </p>
+      </section>
+      <div class="tools">
+        <nav aria-label="Workspace sections" class="tabs">
+          <button type="button" data-tab="assigned" aria-pressed="true">
+            Assigned requests</button
+          ><button type="button" data-tab="history" aria-pressed="false">
+            Review history</button
+          ><button type="button" data-tab="advice" aria-pressed="false">
+            District advice</button
+          ><button type="button" data-tab="compliance" aria-pressed="false">
+            Compliance monitoring</button
+          ><button type="button" data-tab="harvests" aria-pressed="false">
+            District harvests
+          </button>
+        </nav>
+        <button type="button" id="refresh" class="light">Refresh</button>
+      </div>
+      <!-- include: Officer/notifications.html#assigned -->
+      <!-- include: Officer/field-reports.html#history -->
+      <section id="compliance" aria-label="Compliance monitoring" data-panel hidden>
+        <div class="heading">
+          <div>
+            <h2>Compliance monitoring</h2>
+            <p>Track delivery status of officer-approved orders (read-only).</p>
+          </div>
+        </div>
+        <div id="compliance-list"></div>
+      </section>
+      <!-- include: Officer/field-reports.html#advice -->
+      <section id="harvests" aria-label="District harvests" data-panel hidden>
+        <div class="heading">
+          <div>
+            <h2>District harvests</h2>
+            <p>Review, edit, or moderate harvest listings published in your district.</p>
+          </div>
+        </div>
+        <div id="officer-crop-list" class="stack"></div>
+      </section>
+      <!-- include: Officer/verify-farmers.html#review -->
+      <!-- include: Officer/field-reports.html#new-advice -->
+      <dialog id="edit-crop" aria-labelledby="edit-crop-title">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Field desk</p>
+            <h2 id="edit-crop-title">Edit harvest listing</h2>
+          </div>
+          <button type="button" class="icon-button" data-close aria-label="Close">
+            ×
+          </button>
+        </div>
+        <form method="post" class="entry" id="edit-crop-form">
+          <label>Crop name<input type="text" name="cropName" required maxlength="100" /></label>
+          <label>Quantity<input type="number" name="quantity" required min="0.01" max="1000000" step="0.01" /></label>
+          <label>Unit<select name="unit" required data-unit></select></label>
+          <label>Unit price (LKR)<input type="number" name="pricePerUnit" required min="0.01" max="1000000" step="0.01" /></label>
+          <label>Harvest date<input type="date" name="harvestDate" required /></label>
+          <label class="wide">Description (optional)<textarea rows="3" name="description" maxlength="500"></textarea></label>
+          <label class="wide">Harvest photo (optional)
+            <input type="file" id="edit-crop-image" accept="image/png,image/jpeg,image/webp,image/gif" />
+            <div id="edit-crop-image-preview" class="photo-preview-wrap" hidden>
+              <img id="edit-crop-preview-img" src="" alt="Harvest preview" class="crop-preview-thumb" />
+              <button type="button" id="edit-crop-preview-remove" class="light tiny">Remove photo</button>
+            </div>
+          </label>
+          <label class="wide">Availability<select name="isAvailable">
+              <option value="true">Available</option>
+              <option value="false">Closed / Unavailable</option>
+            </select></label>
+          <p class="error wide" role="alert"></p>
+          <div class="actions wide">
+            <button type="button" class="light" data-close>Cancel</button>
+            <button type="submit">Save changes</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <!-- include: Shared/layout.html#footer -->
+    <script type="module" src="/JavaScript/officer/officer.js"></script>
+  </body>
+</html>
