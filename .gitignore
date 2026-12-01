@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/.runtime/
+.vs/
+*.user
+*.suo
+.env
+.env.*
+*.db
+*.db-*
+*.log
+**/appsettings.*.local.json
+**/appsettings.Development.json
+.DS_Store
+Thumbs.db
+__pycache__/
