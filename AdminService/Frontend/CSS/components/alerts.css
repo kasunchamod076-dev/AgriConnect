@@ -1,0 +1,25 @@
+/* Inline form errors and page notices. */
+.note {
+  background: var(--sage);
+  padding: 12px 16px;
+  border-radius: 5px;
+}
+.error {
+  color: var(--error);
+  font-size: 0.9rem;
+}
+.error:empty {
+  display: none;
+}
+#notice {
+  border-left: 4px solid var(--mid);
+  padding: 10px 14px;
+  background: var(--sage);
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+}
+#notice.bad {
+  color: var(--error);
+  border-left-color: var(--error);
+  background: #f5ebe6;
+}
