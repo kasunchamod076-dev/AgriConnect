@@ -1,0 +1,39 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Farmers · User accounts · AgriConnect</title>
+    <link rel="icon" href="/Assets/images/logo/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/CSS/main.css" />
+  </head>
+  <body data-account-role="Farmer">
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- include: Shared/layout.html#member-header -->
+    <main class="wrap" id="main">
+      <p id="notice" role="status" aria-live="polite" hidden></p>
+      <section class="mast">
+        <p class="eyebrow">Stakeholder workspace</p>
+        <h1>Manage farmers</h1>
+        <p>
+          Enable or disable existing farmer accounts. Use User accounts to
+          create a new account.
+        </p>
+      </section>
+      <div class="tools">
+        <a href="/HTML/Admin/dashboard.html">Back to dashboard</a
+        ><button type="button" id="refresh" class="light">Refresh</button>
+      </div>
+      <p class="meta" id="identity"></p>
+      <div class="heading">
+        <h2>Farmers</h2>
+        <a href="/HTML/Admin/manage-users.html">All user accounts</a>
+      </div>
+      <div id="account-list"></div>
+      <!-- include: Admin/manage-users.html#edit-user -->
+      <!-- include: Admin/manage-users.html#account-status -->
+    </main>
+    <!-- include: Shared/layout.html#footer -->
+    <script type="module" src="/JavaScript/admin/admin.js"></script>
+  </body>
+</html>
