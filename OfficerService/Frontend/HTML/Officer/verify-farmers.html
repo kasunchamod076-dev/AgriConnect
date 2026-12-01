@@ -1,0 +1,49 @@
+﻿<!-- page: Officer/dashboard.html -->
+<!-- Officer workspace: the original review markup. Edit this file once for both entry points. -->
+
+<!-- part: review -->
+<dialog id="review" aria-labelledby="review-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="review-title">Review request</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <p class="muted">
+    Select the offers the farmer may compare. A recorded decision is final.
+  </p>
+  <form method="post" class="entry" id="review-form">
+    <div id="review-request" class="wide note"></div>
+    <fieldset class="wide">
+      <legend>Eligible quotations</legend>
+      <div id="review-offers"></div>
+    </fieldset>
+    <label
+      >Decision<select name="status" required>
+        <option>Approved</option>
+        <option>Rejected</option>
+      </select></label
+    ><label
+      >Compliance<select name="complianceStatus" required>
+        <option>Compliant</option>
+        <option>Non-compliant</option>
+      </select></label
+    ><label class="wide"
+      >Suitability notes / reason<textarea
+        rows="3"
+        name="remarks"
+        maxlength="500"
+        required
+      ></textarea>
+    </label>
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Record decision</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->
