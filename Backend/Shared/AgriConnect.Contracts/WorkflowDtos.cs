@@ -35,3 +35,21 @@ public class QuotationDto
     public string District { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
 }
+
+public class DeliveryDto
+{
+    public int Id { get; set; }
+    public int SupplyRequestId { get; set; }
+    public int QuotationId { get; set; }
+    public int SupplierId { get; set; }
+    public int FarmerId { get; set; }
+    public string ItemName { get; set; } = string.Empty;
+    public int Quantity { get; set; }
+    public string Address { get; set; } = string.Empty;
+    public string Status { get; set; } = string.Empty;
+    public DateTime Estimate { get; set; }
+    public DateTime PreferredDate { get; set; }
+    public string FarmerName { get; set; } = string.Empty;
+    public string FarmerPhone { get; set; } = string.Empty;
+    public DateTime UpdatedAt { get; set; }
+}
