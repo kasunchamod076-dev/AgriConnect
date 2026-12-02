@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'AgriConnect.Contracts'">
+    <DefaultItemExcludes>$(DefaultItemExcludes);Shared/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'AgriConnect.Contracts'">
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/Hosting/*.cs" Link="Hosting/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
