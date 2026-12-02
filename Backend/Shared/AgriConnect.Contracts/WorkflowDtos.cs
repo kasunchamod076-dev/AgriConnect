@@ -64,3 +64,14 @@ public class VerificationDto
     public string OfficerName { get; set; } = string.Empty;
     public DateTime VerifiedAt { get; set; }
 }
+
+public class AllocationDto
+{
+    public int RequestId { get; set; }
+    public int QuoteId { get; set; }
+    public int FarmerId { get; set; }
+    public string Address { get; set; } = string.Empty;
+    public DateTime PreferredDate { get; set; }
+    public string FarmerName { get; set; } = string.Empty;
+    public string FarmerPhone { get; set; } = string.Empty;
+}
