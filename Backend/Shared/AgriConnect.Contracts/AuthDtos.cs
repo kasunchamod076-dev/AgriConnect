@@ -1,3 +1,14 @@
 namespace AgriConnect.Contracts.DTOs;
 
 // Shared authentication and user profile DTOs exchanged between services and clients.
+public class UserDto
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public string Role { get; set; } = string.Empty;
+    public string District { get; set; } = string.Empty;
+    public string Phone { get; set; } = string.Empty;
+    public string? ProfilePicture { get; set; }
+    public string? Token { get; set; }
+}
