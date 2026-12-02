@@ -18,3 +18,20 @@ public class SupplyRequestDto
     public bool HasQuoted { get; set; }
     public DateTime CreatedAt { get; set; }
 }
+
+public class QuotationDto
+{
+    public int Id { get; set; }
+    public int SupplyRequestId { get; set; }
+    public int SupplierId { get; set; }
+    public string SupplierName { get; set; } = string.Empty;
+    public string ItemName { get; set; } = string.Empty;
+    public int Quantity { get; set; }
+    public decimal UnitPrice { get; set; }
+    public decimal TotalPrice { get; set; }
+    public int AvailableStock { get; set; }
+    public int CurrentStock { get; set; }
+    public DateTime EstimatedDelivery { get; set; }
+    public string District { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; }
+}
