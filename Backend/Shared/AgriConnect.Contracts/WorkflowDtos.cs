@@ -53,3 +53,14 @@ public class DeliveryDto
     public string FarmerPhone { get; set; } = string.Empty;
     public DateTime UpdatedAt { get; set; }
 }
+
+public class VerificationDto
+{
+    public int SupplyRequestId { get; set; }
+    public string Status { get; set; } = string.Empty;
+    public string Remarks { get; set; } = string.Empty;
+    public string ComplianceStatus { get; set; } = string.Empty;
+    public int[] ApprovedQuotationIds { get; set; } = Array.Empty<int>();
+    public string OfficerName { get; set; } = string.Empty;
+    public DateTime VerifiedAt { get; set; }
+}
