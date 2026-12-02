@@ -23,3 +23,14 @@ public class RegisterRequestDto
     public string? Role { get; set; }
     public string? ProfilePicture { get; set; }
 }
+
+public class RoleLoginDto : LoginRequestDto
+{
+    public string ExpectedRole { get; set; } = string.Empty;
+}
+
+public class SessionCheckDto
+{
+    public int UserId { get; set; }
+    public string TokenId { get; set; } = string.Empty;
+}
