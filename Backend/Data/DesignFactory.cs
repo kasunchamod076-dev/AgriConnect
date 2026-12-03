@@ -10,7 +10,7 @@ public class DesignFactory : IDesignTimeDbContextFactory<FarmerDbContext>
         new(
             new DbContextOptionsBuilder<FarmerDbContext>()
                 .UseSqlServer(
-                    "Server=localhost;Database=AgriConnect_FarmerDb;User Id=sa;Password=12345678;TrustServerCertificate=true"
+                    "Server=DESKTOP-IH4IML5;Database=AgriConnect_FarmerDb;User Id=sa;Password=12345678;TrustServerCertificate=true"
                 )
                 .Options
         );
