@@ -20,7 +20,7 @@ builder.Services.AddScoped<ISessionValidator, FarmerSessionValidator>();
 
 // Dependency injection: one interface and service per feature.
 builder.Services.AddSingleton<IFrontendPageService, FrontendPageService>();
-builder.Services.AddScoped<CropListingService>();
+builder.Services.AddScoped<ICropListingService, CropListingService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IFarmerAuthService, FarmerAuthService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
