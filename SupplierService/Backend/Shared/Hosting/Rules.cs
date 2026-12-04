@@ -55,7 +55,7 @@ public static class Rules
 
     public static void Price(decimal n) =>
         Need(
-            n is >= 0 and <= 1000000 && decimal.Round(n, 2) == n,
+            n is > 0 and <= 1000000 && decimal.Round(n, 2) == n,
             "Enter a positive price (up to LKR 1,000,000; at most two decimals)."
         );
 
