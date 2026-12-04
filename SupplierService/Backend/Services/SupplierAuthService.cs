@@ -54,7 +54,7 @@ public class SupplierAuthService : ISupplierAuthService
 
     public async Task<UserDto> RegisterAsync(RegisterRequestDto dto)
     {
-        if (dto.Role != RoleNames.Supplier)
+        if (!string.IsNullOrWhiteSpace(dto.Role) && dto.Role != RoleNames.Supplier)
             throw new Problem(400, "Only Supplier accounts can be created in SupplierService.");
         UserDto user;
         try
