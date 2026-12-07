@@ -31,7 +31,7 @@ public class OrdersController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<OrderDto>> Confirm([FromBody] ConfirmOrderDto dto)
     {
-        var result = _orders.ConfirmOrderAsync(dto, User.CurrentUser().Id);
+        var result = await _orders.ConfirmOrderAsync(dto, User.CurrentUser().Id);
         return Ok(result);
     }
 }
