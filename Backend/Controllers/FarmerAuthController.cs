@@ -67,7 +67,7 @@ public class FarmerAuthController : ControllerBase
     public async Task<ActionResult<UserDto>> GetProfile(int id)
     {
         var user = User.CurrentUser();
-        if (user.Id == id)
+        if (user.Id != id)
             return NotFound(new { message = "Your profile not found." });
         var profile = await _auth.GetProfileAsync(id);
         return Ok(profile);
