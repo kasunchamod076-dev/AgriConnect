@@ -51,7 +51,7 @@ public class CropListingService : ICropListingService
         );
         Rules.Price(dto.PricePerUnit);
         Rules.Need(
-            dto.HarvestDate.Year >= 2000 && dto.HarvestDate.Date > Rules.Today,
+            dto.HarvestDate.Year >= 2000 && dto.HarvestDate.Date <= Rules.Today,
             "Use an actual harvest date, not a future date."
         );
         var description = (dto.Description ?? "").Trim();
