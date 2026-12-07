@@ -82,6 +82,7 @@ public class OrderService : IOrderService
     {
         var orders = await _context
             .Orders.AsNoTracking()
+            .Include(o => o.SupplyRequest)
             .Where(o => o.FarmerId == farmerId)
             .OrderByDescending(o => o.Id)
             .ToListAsync();
