@@ -1,0 +1,21 @@
+/* Officer review checkboxes and groups. */
+input[type="checkbox"] {
+  width: auto;
+}
+.check {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+  margin: 7px 0;
+  font-weight: 500;
+}
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin: 0;
+  min-width: 0;
+}
+legend {
+  font-size: 0.85rem;
+  font-weight: 650;
+}
