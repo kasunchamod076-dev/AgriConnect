@@ -1,4 +1,4 @@
-﻿using AgriConnect.Contracts.DTOs;
+using AgriConnect.Contracts.DTOs;
 using AgriConnect.Hosting;
 using Microsoft.EntityFrameworkCore;
 using SupplierService.Data;
@@ -67,7 +67,7 @@ public class InventoryService : IInventoryService
 
     public async Task<bool> UpdateItemAsync(int id, UpdateInventoryDto dto, int supplierId)
     {
-        Rules.Need(dto.Quantity is > 0 and <= 1000000, "Stock must be 0 to 1,000,000.");
+        Rules.Need(dto.Quantity is >= 0 and <= 1000000, "Stock must be 0 to 1,000,000.");
         Rules.Price(dto.UnitPrice);
         var item = await _context.InventoryItems.SingleOrDefaultAsync(i =>
             i.Id == id && i.SupplierId == supplierId
