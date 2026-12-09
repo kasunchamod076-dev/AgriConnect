@@ -1,0 +1,59 @@
+﻿<!-- page: Supplier/dashboard.html -->
+<!-- Supplier workspace: the original stock, edit-stock markup. Edit this file once for both entry points. -->
+
+<!-- part: stock -->
+<section id="stock" aria-label="Inventory" data-panel hidden>
+  <div class="heading">
+    <div>
+      <h2>My inventory</h2>
+      <p>Stock levels and current unit prices.</p>
+    </div>
+    <button type="button" data-open="new-stock">Add stock</button>
+  </div>
+  <div id="stock-list"></div>
+</section>
+<!-- endpart -->
+
+<!-- part: edit-stock -->
+<dialog id="edit-stock" aria-labelledby="edit-stock-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="edit-stock-title">Update stock</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <form method="post" class="entry" id="edit-stock-form">
+    <p id="stock-name" class="note wide"></p>
+    <label
+      >Category<input
+        type="text"
+        name="category"
+        maxlength="50" /></label
+    ><label
+      >Available quantity<input
+        type="number"
+        name="quantity"
+        required
+        min="0"
+        max="1000000"
+        step="1" /></label
+    ><label
+      >Unit price (LKR)<input
+        type="number"
+        name="unitPrice"
+        required
+        min="0.01"
+        max="1000000"
+        step="0.01"
+    /></label>
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Save stock</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->
