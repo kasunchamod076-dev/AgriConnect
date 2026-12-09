@@ -1,4 +1,4 @@
-using AgriConnect.Contracts.DTOs;
+﻿using AgriConnect.Contracts.DTOs;
 using AgriConnect.Hosting;
 using Microsoft.EntityFrameworkCore;
 using SupplierService.Data;
@@ -45,7 +45,7 @@ public class InventoryService : IInventoryService
         if (
             await _context.InventoryItems.AnyAsync(i =>
                 i.SupplierId == supplier.Id
-                && i.ProductName == product
+                && i.ProductName.ToLower() == product.ToLower()
                 && i.Unit == unit
             )
         )
