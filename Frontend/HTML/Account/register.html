@@ -1,0 +1,58 @@
+<!-- page: Account/login.html -->
+<!-- part: register -->
+<dialog id="register" aria-labelledby="register-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Farmer field desk</p>
+      <h2 id="register-title">Create farmer account</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <p class="muted">
+    Register as a Farmer to publish harvests and request agricultural supplies.
+  </p>
+  <form method="post" class="entry" id="register-form">
+    <input type="hidden" name="role" value="Farmer" />
+    <label
+      >Full name<input
+        type="text"
+        name="name"
+        required
+        maxlength="100"
+        autocomplete="name" /></label
+    ><label
+      >Email address<input
+        type="email"
+        name="email"
+        required
+        maxlength="150"
+        autocomplete="email" /></label
+    ><label
+      >District<select name="district" required data-district></select></label
+    ><label
+      >Contact phone<input
+        type="tel"
+        name="phone"
+        required
+        maxlength="20"
+        autocomplete="tel"
+        placeholder="e.g. 0771234567" /></label
+    ><label
+      >Password<input
+        type="password"
+        name="password"
+        required
+        minlength="10"
+        maxlength="72"
+        autocomplete="new-password"
+    /></label>
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Create account</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->
