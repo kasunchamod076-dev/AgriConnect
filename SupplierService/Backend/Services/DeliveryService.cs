@@ -82,7 +82,7 @@ public class DeliveryService : IDeliveryService
         var item =
             await _context.InventoryItems.FindAsync(quote.InventoryItemId)
             ?? throw Problem.Missing("Quoted stock");
-        if (item.Quantity <= quote.Quantity)
+        if (item.Quantity < quote.Quantity)
             throw Problem.Conflict(
                 "Stock changed. Choose another approved offer or ask the supplier to restock."
             );
