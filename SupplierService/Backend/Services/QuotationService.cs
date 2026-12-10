@@ -85,7 +85,7 @@ public class QuotationService : IQuotationService
             throw Problem.Conflict("You have already quoted for this request.");
         Rules.Price(dto.UnitPrice);
         Rules.Need(
-            dto.EstimatedDelivery.Date > Rules.Today,
+            dto.EstimatedDelivery.Date >= Rules.Today,
             "Delivery estimate cannot be in the past."
         );
         // Derive the quantity and available stock from their owners, not from browser input.
