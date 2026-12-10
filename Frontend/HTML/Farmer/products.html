@@ -1,0 +1,37 @@
+<!-- page: Farmer/dashboard.html -->
+<!-- Farmer workspace: the original crops, close-listing markup. Edit this file once for both entry points. -->
+
+<!-- part: crops -->
+<section id="crops" aria-label="My harvests" data-panel hidden>
+  <div class="heading">
+    <div>
+      <h2>My harvests</h2>
+      <p>Publish or close a marketplace listing.</p>
+    </div>
+    <button type="button" data-open="new-crop">Publish harvest</button>
+  </div>
+  <div id="crop-list" class="stack"></div>
+</section>
+<!-- endpart -->
+
+<!-- part: close-listing -->
+<dialog id="close-listing" aria-labelledby="close-listing-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="close-listing-title">Close harvest listing</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <form method="post" class="entry" id="close-listing-form">
+    <p class="wide" id="close-detail"></p>
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Close listing</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->
