@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Farmer sign in · AgriConnect</title>
+    <link rel="icon" href="/Assets/images/logo/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/CSS/main.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- include: index.html#public-header -->
+    <main class="wrap" id="main">
+      <p id="notice" role="status" aria-live="polite" hidden></p>
+      <div class="login-layout">
+        <section class="login-intro">
+          <p class="eyebrow">Farmer access</p>
+          <h1>Farmer field desk</h1>
+          <p>
+            Publish harvest listings, submit supply requests, compare
+            officer-approved offers, and track deliveries.
+          </p>
+          <hr />
+          <p>
+            Buying produce? <a href="/marketplace.html">Browse the marketplace</a> without an
+            account.
+          </p>
+        </section>
+        <section class="login-card">
+          <form method="post" id="login-form">
+            <h2>Farmer sign in</h2>
+            <label
+              >Email address<input
+                type="email"
+                name="email"
+                required
+                autocomplete="username" /></label
+            ><label
+              >Password<input
+                type="password"
+                name="password"
+                required
+                autocomplete="current-password"
+            /></label>
+            <p class="error" role="alert"></p>
+            <button type="submit">Sign in</button>
+          </form>
+          <hr />
+          <p>
+            New farmer?
+            <button type="button" class="text-button" data-open="register">
+              Create an account
+            </button>
+          </p>
+        </section>
+      </div>
+      <!-- include: Account/register.html#register -->
+    </main>
+    <!-- include: index.html#footer -->
+    <script type="module" src="/JavaScript/common/main.js"></script>
+  </body>
+</html>
