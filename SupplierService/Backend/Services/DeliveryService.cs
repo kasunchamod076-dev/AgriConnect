@@ -110,7 +110,7 @@ public class DeliveryService : IDeliveryService
     public async Task<bool> UpdateStatusAsync(int id, UpdateDeliveryStatusDto dto, int supplierId)
     {
         var delivery = await _context.Deliveries.SingleOrDefaultAsync(d =>
-            d.Id == id
+            d.Id == id && d.SupplierId == supplierId
         );
         if (delivery == null)
             return false;
