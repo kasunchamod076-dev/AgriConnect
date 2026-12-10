@@ -290,7 +290,7 @@ public sealed class LocalAuthStore
         var conn = await OpenAsync();
         await using (var check = conn.CreateCommand())
         {
-            check.CommandText = "SELECT COUNT(1) FROM LocalAccounts WHERE Email = @email";
+            check.CommandText = "SELECT COUNT(1) FROM LocalAccounts WHERE Email = @email AND Id <> @id";
             AddParam(check, "@email", cleanEmail);
             AddParam(check, "@id", userId);
             if (Convert.ToInt32(await check.ExecuteScalarAsync()) > 0)
