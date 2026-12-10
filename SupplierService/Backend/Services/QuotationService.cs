@@ -97,7 +97,7 @@ public class QuotationService : IQuotationService
             ItemName = request.ItemName,
             Quantity = request.Quantity,
             UnitPrice = dto.UnitPrice,
-            TotalPrice = dto.UnitPrice,
+            TotalPrice = dto.UnitPrice * request.Quantity,
             InventoryItemId = item.Id,
             AvailableStock = item.Quantity,
             EstimatedDelivery = dto.EstimatedDelivery.Date,
