@@ -55,7 +55,7 @@ public class SupplierDashboardService : ISupplierDashboardService
             requests.Any(r => r.Id == d.SupplyRequestId && (r.Status == "OrderConfirmed" || r.Status == "Confirmed" || r.Status == "Completed"))
         );
         dashboard.Inbox = requests.FindAll(r =>
-            r.Status != "Completed" && r.Status != "Confirmed"
+            r.Status != "Completed" && r.Status != "OrderConfirmed" && r.Status != "Confirmed"
             && !decisions.Any(d => d.SupplyRequestId == r.Id && d.Status == "Rejected")
         );
         foreach (var req in dashboard.Inbox)
