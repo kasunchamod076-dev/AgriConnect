@@ -58,7 +58,7 @@ public class QuotationService : IQuotationService
         var request = (
             await _peers.GetAsync<List<SupplyRequestDto>>("farmer", $"requests?id={dto.RequestId}")
         ).SingleOrDefault();
-        if (request == null)
+        if (request == null || request.District != supplier.District)
             throw Problem.Missing("Regional request");
         var decisions = await _peers.GetAsync<List<VerificationDto>>(
             "officer",
