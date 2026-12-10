@@ -103,7 +103,7 @@ public class SupplierDashboardService : ISupplierDashboardService
             new MetricDto
             {
                 Label = "Deliveries in progress",
-                Value = deliveries.Count,
+                Value = deliveries.Count(d => d.Status != "Delivered"),
             }
         );
 
