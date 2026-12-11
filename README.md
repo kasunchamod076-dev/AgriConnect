@@ -83,7 +83,7 @@ Each folder is **100% self-contained** (`Backend/`, `Backend/Shared/`, `Frontend
 ## Database setup
 
 ### Default: Microsoft SQL Server
-Each service's `Backend/appsettings.json` is pre-configured for local SQL Server (`Server=localhost;Database=AgriConnect_<Service>Db;...`) and automatically applies EF Core migrations on startup.
+Each service's `Backend/appsettings.json` supplies a SQL Server connection string, and the service automatically applies EF Core migrations on startup. Check that the `Server=` value names a SQL Server instance available on your PC. Set `ConnectionStrings__DefaultConnection` in the terminal to override it without editing the shared config.
 
 To use a **named instance** (e.g. `.\SQLEXPRESS`), set `ConnectionStrings__DefaultConnection` in that terminal before running `dotnet run`:
 
@@ -143,8 +143,8 @@ If you clone/download the repository after all 4 members have pushed their folde
    - **Cause:** One developer changed `JwtSettings:SecretKey`, `Issuer`, `Audience`, or `PeerKey` in their service's `Backend/appsettings.json` without matching the other 3 services.
    - **Fix:** Verify all 4 `Backend/appsettings.json` files share identical `JwtSettings` and `PeerKey` values, restart the services, then sign out and sign back in to obtain fresh tokens.
 3. **SQL Server login failure or instance not found on a teammate's PC**
-   - **Cause:** Default `appsettings.json` targets `Server=localhost` with `User Id=sa;Password=12345678`. Another PC may use `.\SQLEXPRESS`, Windows Authentication, or not have SQL Server installed.
-   - **Fix:** Set `$env:ConnectionStrings__DefaultConnection` for your local SQL Server instance, or set `$env:DatabaseProvider = "Sqlite"` before running `dotnet run` (no `appsettings.json` edit needed).
+   - **Cause:** The configured server/instance name may belong to another PC, SQL Server may be stopped, or the selected authentication method may not be enabled on this instance.
+   - **Fix:** Point `$env:ConnectionStrings__DefaultConnection` at your local SQL Server instance and keep the database name specific to the service (for FarmerService, it must end in `_FarmerDb`). Or set `$env:DatabaseProvider = "Sqlite"` before running `dotnet run` to use local SQLite without SQL Server.
 4. **`409 Conflict` when a Farmer submits a Supply Request (`No active Agriculture Officer found for district`)**
    - **Cause:** When `AdminService` is running, `FarmerService` requires at least one registered active `AgricultureOfficer` in the Farmer's selected district so the request can be assigned automatically.
    - **Fix:** Open `OfficerService` (`http://localhost:5029`), create an Officer account for that district, and then submit the Farmer's supply request.
@@ -170,6 +170,24 @@ If you clone/download the repository after all 4 members have pushed their folde
      dotnet tool restore
      ```
    - This removes the downloaded-file marker from that manifest; it does not change the JSON contents. Do not unblock files from sources you do not trust.
+
+9. **VS Code build fails with `MSB4062` and `System.Runtime, Version=10.0.0.0` in `Microsoft.NET.ProjectData.Tasks`**
+   - **Cause:** Some C# Dev Kit versions add a project-data MSBuild task to the integrated terminal. That task may not load with the SDK selected by this repository `global.json`. See the [C# Dev Kit issue](https://github.com/microsoft/vscode-dotnettools/issues/3965).
+   - **Fix (PowerShell, current terminal):** Disable the optional project-data build task and run the service:
+     ```powershell
+     $env:EnableProjectDataOnBuild = "false"
+     dotnet run
+     ```
+     For a build only, use `dotnet build -p:EnableProjectDataOnBuild=false`.
+10. **Startup migration fails with `There is already an object named 'Farmers' in the database` (SQL Server error 2714)**
+    - **Cause:** The database already has the `Farmers` table, while EF Core does not see the corresponding migration in `__EFMigrationsHistory`. The connection may point to an existing database with a mismatched schema or migration history.
+    - **Fix:** First verify `ConnectionStrings__DefaultConnection` points to the intended service database. If the database has data to keep, do not drop it; back it up and reconcile its schema and migration history before running migrations.
+    - **Disposable local database only:** The following SQL permanently deletes all data in the named database. Run it in a SQL Server query window connected to `master` only when you are certain the Farmer database can be reset:
+      ```sql
+      ALTER DATABASE [AgriConnect_FarmerDb] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+      DROP DATABASE [AgriConnect_FarmerDb];
+      ```
+      Then run `dotnet run` from `FarmerService/Backend`; startup applies the migrations and recreates the database. For another service, replace the database name with that service database. Never drop all service databases to fix one service.
 
 ---
 
