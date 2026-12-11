@@ -1,0 +1,43 @@
+﻿<!-- page: Supplier/dashboard.html -->
+<!-- Supplier workspace: the original deliveries, ship markup. Edit this file once for both entry points. -->
+
+<!-- part: deliveries -->
+<section id="deliveries" aria-label="Deliveries" data-panel hidden>
+  <div class="heading">
+    <div>
+      <h2>My deliveries</h2>
+      <p>Only confirmed orders assigned to you appear here.</p>
+    </div>
+  </div>
+  <div id="delivery-list" class="stack"></div>
+</section>
+<!-- endpart -->
+
+<!-- part: ship -->
+<dialog id="ship" aria-labelledby="ship-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="ship-title">Update delivery</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <form method="post" class="entry" id="ship-form">
+    <p id="ship-detail" class="note wide"></p>
+    <label class="wide">New status
+      <select name="status" id="ship-status-select" required>
+        <option value="Dispatched">Dispatched</option>
+        <option value="InTransit">In transit</option>
+        <option value="Delivered">Delivered</option>
+      </select>
+    </label>
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Update delivery</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->

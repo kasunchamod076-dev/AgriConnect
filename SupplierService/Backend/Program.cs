@@ -3,6 +3,7 @@ using Scalar.AspNetCore;
 using SupplierService.Data;
 using SupplierService.IServices;
 using SupplierService.Services;
+>>>>>>> development
 
 var builder = WebApplication.CreateBuilder(
     new WebApplicationOptions { Args = args, ContentRootPath = AppContext.BaseDirectory }
@@ -11,6 +12,7 @@ var builder = WebApplication.CreateBuilder(
 // Database: every role writes only to its own database.
 builder.Services.AddDbContext<SupplierDbContext>(options =>
     ApiSetup.UseOwnedDatabase(options, builder.Configuration, "Supplier")
+>>>>>>> development
 );
 
 // JWT authentication and service-to-service HTTP.
@@ -25,6 +27,7 @@ builder.Services.AddScoped<IInventoryService, InventoryService>();
 builder.Services.AddScoped<IQuotationService, QuotationService>();
 builder.Services.AddScoped<ISupplierAuthService, SupplierAuthService>();
 builder.Services.AddScoped<ISupplierDashboardService, SupplierDashboardService>();
+>>>>>>> development
 
 // Controllers and API documentation.
 builder.Services.AddControllers();
@@ -34,6 +37,7 @@ await app.PrepareDatabaseAsync<SupplierDbContext>();
 using (var scope = app.Services.CreateScope())
 {
     await LocalAuthStore.EnsureTablesAsync(scope.ServiceProvider.GetRequiredService<SupplierDbContext>());
+>>>>>>> development
 }
 app.UseMiddleware<ApiErrorMiddleware>();
 
