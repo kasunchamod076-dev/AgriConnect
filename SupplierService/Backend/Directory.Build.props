@@ -1,4 +1,8 @@
+<<<<<<< HEAD:SupplierService/Backend/Directory.Build.props
 ﻿<Project>
+=======
+<Project>
+>>>>>>> feature/farmers:Backend/Directory.Build.props
   <PropertyGroup Condition="'$(MSBuildProjectName)' != 'AgriConnect.Contracts'">
     <DefaultItemExcludes>$(DefaultItemExcludes);Shared/**</DefaultItemExcludes>
   </PropertyGroup>

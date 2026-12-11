@@ -1,6 +1,10 @@
 namespace AgriConnect.Contracts.DTOs;
 
 // Cross-service workflow contracts for supply requests, supplier quotations, reviews, and deliveries.
+<<<<<<< HEAD:SupplierService/Backend/Shared/AgriConnect.Contracts/WorkflowDtos.cs
+=======
+
+>>>>>>> feature/farmers:Backend/Shared/AgriConnect.Contracts/WorkflowDtos.cs
 public class SupplyRequestDto
 {
     public int Id { get; set; }
@@ -73,4 +77,8 @@ public class AllocationDto
     public DateTime PreferredDate { get; set; }
     public string FarmerName { get; set; } = string.Empty;
     public string FarmerPhone { get; set; } = string.Empty;
+<<<<<<< HEAD:SupplierService/Backend/Shared/AgriConnect.Contracts/WorkflowDtos.cs
 }
+=======
+}
+>>>>>>> feature/farmers:Backend/Shared/AgriConnect.Contracts/WorkflowDtos.cs

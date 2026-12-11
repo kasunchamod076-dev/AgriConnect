@@ -33,4 +33,8 @@ public class SessionCheckDto
 {
     public int UserId { get; set; }
     public string TokenId { get; set; } = string.Empty;
+<<<<<<< HEAD:SupplierService/Backend/Shared/AgriConnect.Contracts/AuthDtos.cs
 }
+=======
+}
+>>>>>>> feature/farmers:Backend/Shared/AgriConnect.Contracts/AuthDtos.cs

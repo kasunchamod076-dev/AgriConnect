@@ -1,0 +1,19 @@
+/* Status and count labels. */
+.counter,
+.tag {
+  display: inline-block;
+  background: var(--sage);
+  color: var(--green);
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+.warn {
+  background: #f5ebd4;
+  color: var(--warm);
+}
+.no {
+  background: #f4e5df;
+  color: #893d31;
+}

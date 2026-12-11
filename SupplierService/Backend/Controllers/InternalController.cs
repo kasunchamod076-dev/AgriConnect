@@ -1,11 +1,10 @@
 using AgriConnect.Contracts.DTOs;
 using AgriConnect.Hosting;
+using FarmerService.Data;
+using FarmerService.IServices;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using SupplierService.Data;
-using SupplierService.IServices;
 
-namespace SupplierService.Controllers;
+namespace FarmerService.Controllers;
 
 // These private actions are for peer services, never for a browser form.
 [ApiController]
@@ -14,64 +13,48 @@ namespace SupplierService.Controllers;
 [ApiExplorerSettings(IgnoreApi = true)]
 public class InternalController : ControllerBase
 {
-    private readonly IQuotationService _quotes;
-    private readonly IDeliveryService _deliveries;
-    private readonly ISupplierDashboardService _dashboard;
-    private readonly SupplierDbContext _context;
+    private readonly ISupplyRequestService _requests;
+    private readonly IOrderService _orders;
+    private readonly IDashboardService _dashboard;
+    private readonly FarmerDbContext _context;
 
     public InternalController(
-        IQuotationService quotes,
-        IDeliveryService deliveries,
-        ISupplierDashboardService dashboard,
-        SupplierDbContext context
+        ISupplyRequestService requests,
+        IOrderService orders,
+        IDashboardService dashboard,
+        FarmerDbContext context
     )
     {
-        _quotes = quotes;
-        _deliveries = deliveries;
+        _requests = requests;
+        _orders = orders;
         _dashboard = dashboard;
         _context = context;
     }
 
-    [HttpPut("supplier/{id:int}")]
-    public async Task<IActionResult> SyncSupplier(int id, [FromBody] UserDto user)
+    [HttpPut("farmer/{id:int}")]
+    public async Task<IActionResult> SyncFarmer(int id, [FromBody] UserDto user)
     {
         await _context.EnsureProfileAsync(user);
         await _context.SaveChangesAsync();
         return NoContent();
     }
 
-    [HttpGet("quotes")]
-    public async Task<ActionResult<List<QuotationDto>>> GetQuotes(
-        int? request,
+    [HttpGet("requests")]
+    public async Task<ActionResult<List<SupplyRequestDto>>> GetRequests(
+        int? id,
         int? farmer,
+        int? officer,
         string? district
     )
     {
-        var result = await _quotes.GetQuotationsAsync(request, farmer, district);
+        var result = await _requests.GetRequestsAsync(id, farmer, officer, district);
         return Ok(result);
     }
 
-    [HttpGet("deliveries")]
-    public async Task<ActionResult<List<DeliveryDto>>> GetDeliveries(int? farmer, int? request)
+    [HttpGet("confirmed")]
+    public async Task<ActionResult<bool>> IsConfirmed(int request, int quote)
     {
-        var result = await _deliveries.GetDeliveriesAsync(farmer, request: request);
-        return Ok(result);
-    }
-
-    [HttpGet("inventory/stock")]
-    public async Task<ActionResult<int>> GetStock(int supplierId, string productName, string unit)
-    {
-        var item = await _context.InventoryItems.AsNoTracking()
-            .FirstOrDefaultAsync(i => i.SupplierId == supplierId
-                && i.ProductName.ToLower() == productName.ToLower()
-                && i.Unit == unit);
-        return Ok(item?.Quantity ?? 0);
-    }
-
-    [HttpPost("allocate")]
-    public async Task<ActionResult<DeliveryDto>> Allocate([FromBody] AllocationDto dto)
-    {
-        var result = await _deliveries.AllocateAsync(dto);
+        var result = await _orders.IsConfirmedAsync(request, quote);
         return Ok(result);
     }
 

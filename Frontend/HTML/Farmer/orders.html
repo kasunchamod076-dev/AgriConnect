@@ -1,0 +1,25 @@
+<!-- page: Farmer/dashboard.html -->
+<!-- Farmer workspace: the original confirm markup. Edit this file once for both entry points. -->
+
+<!-- part: confirm -->
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="confirm-title">Confirm this offer</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <p class="muted">The selected supplier will prepare the delivery.</p>
+  <form method="post" class="entry" id="confirm-form">
+    <div class="wide" id="offer-details"></div>
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Confirm order</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->
