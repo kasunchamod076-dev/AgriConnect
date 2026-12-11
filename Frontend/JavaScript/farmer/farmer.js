@@ -269,7 +269,7 @@ bindForm(
 );
 bindForm(
   "close-listing-form",
-  () => apiRequest("farmer", `croplistings/${closing}/archive`, "POST", {}),
+  () => apiRequest("farmer", `croplistings/${closing}/close`, "PATCH", {}),
   async () => {
     notice("Harvest listing closed.");
     await load();
