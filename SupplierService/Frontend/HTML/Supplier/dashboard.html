@@ -1,0 +1,56 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Supplier dashboard · AgriConnect</title>
+    <link rel="icon" href="/Assets/images/logo/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/CSS/main.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- include: Shared/layout.html#member-header -->
+    <main class="wrap" id="main">
+      <p id="notice" role="status" aria-live="polite" hidden></p>
+      <section class="mast">
+        <p class="eyebrow">Stakeholder workspace</p>
+        <h1>Supplier dashboard</h1>
+        <p id="identity">
+          Quote for regional requests and fulfil selected orders.
+        </p>
+      </section>
+      <div class="tools">
+        <nav aria-label="Workspace sections" class="tabs">
+          <button type="button" data-tab="inbox" aria-pressed="true">
+            Regional inbox</button
+          ><button type="button" data-tab="stock" aria-pressed="false">
+            Inventory</button
+          ><button type="button" data-tab="quotes" aria-pressed="false">
+            My quotations</button
+          ><button type="button" data-tab="deliveries" aria-pressed="false">
+            Deliveries
+          </button>
+        </nav>
+        <button type="button" id="refresh" class="light">Refresh</button>
+      </div>
+      <!-- include: Supplier/notifications.html#inbox -->
+      <!-- include: Supplier/manage-products.html#stock -->
+      <section id="quotes" aria-label="My quotations" data-panel hidden>
+        <div class="heading">
+          <div>
+            <h2>My quotations</h2>
+            <p>Prices and delivery dates recorded when you sent each offer.</p>
+          </div>
+        </div>
+        <div id="quote-list"></div>
+      </section>
+      <!-- include: Supplier/manage-orders.html#deliveries -->
+      <!-- include: Supplier/add-product.html#new-stock -->
+      <!-- include: Supplier/manage-products.html#edit-stock -->
+      <!-- include: Supplier/notifications.html#new-quote -->
+      <!-- include: Supplier/manage-orders.html#ship -->
+    </main>
+    <!-- include: Shared/layout.html#footer -->
+    <script type="module" src="/JavaScript/supplier/supplier.js"></script>
+  </body>
+</html>
