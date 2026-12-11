@@ -24,7 +24,7 @@ export function setSession(login) {
 export function dashboardUrl(user) {
   // Restrict dashboard navigation strictly to the role owned by this standalone service.
   if (user?.role !== SELF_ROLE) return "/HTML/Account/login.html";
-  return `/HTML/${SELF_FOLDER}/dashbord.html`;
+  return `/HTML/${SELF_FOLDER}/dashboard.html`;
 }
 export async function apiRequest(service, path, method = "GET", data) {
   const headers = { Accept: "application/json" };
