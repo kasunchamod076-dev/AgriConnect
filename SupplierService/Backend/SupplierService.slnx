@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="SupplierService.csproj" />
+  <Project Path="Shared/AgriConnect.Contracts/AgriConnect.Contracts.csproj" />
+</Solution>
