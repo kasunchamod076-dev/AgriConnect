@@ -1,0 +1,22 @@
+/* One entry point; all styles and fonts are local. */
+@import url("./base/variables.css");
+@import url("./base/reset.css");
+@import url("./base/typography.css");
+@import url("./layout/header.css");
+@import url("./layout/footer.css");
+@import url("./layout/dashboard-layout.css");
+@import url("./components/buttons.css");
+/* Tab-specific rules must follow the generic button hover rule. */
+@import url("./layout/sidebar.css");
+@import url("./components/cards.css");
+@import url("./components/forms.css");
+@import url("./components/tables.css");
+@import url("./components/modals.css");
+@import url("./components/alerts.css");
+@import url("./components/badges.css");
+@import url("./pages/login.css");
+@import url("./pages/register.css");
+@import url("./pages/admin.css");
+@import url("./pages/farmer.css");
+@import url("./pages/officer.css");
+@import url("./pages/supplier.css");
