@@ -1,0 +1,53 @@
+﻿<!-- page: Supplier/dashboard.html -->
+<!-- Supplier workspace: the original new-stock markup. Edit this file once for both entry points. -->
+
+<!-- part: new-stock -->
+<dialog id="new-stock" aria-labelledby="new-stock-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="new-stock-title">Add inventory</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <form method="post" class="entry" id="new-stock-form">
+    <label
+      >Item name<input
+        type="text"
+        name="productName"
+        required
+        maxlength="100" /></label
+    ><label
+      >Category<input
+        type="text"
+        name="category"
+        placeholder="e.g. Fertilizer, Seeds, Compost"
+        maxlength="50" /></label
+    ><label
+      >Quantity<input
+        type="number"
+        name="quantity"
+        required
+        min="1"
+        max="1000000"
+        step="1" /></label
+    ><label>Unit<select name="unit" required data-unit></select></label
+    ><label
+      >Unit price (LKR)<input
+        type="number"
+        name="unitPrice"
+        required
+        min="0.01"
+        max="1000000"
+        step="0.01"
+    /></label>
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Add item</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->

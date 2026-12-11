@@ -1,0 +1,151 @@
+﻿<!-- page: Admin/dashboard.html -->
+<!-- Admin workspace: the original accounts, new-user, account-status markup. Edit this file once for both entry points. -->
+
+<!-- part: accounts -->
+<section id="accounts" aria-label="User accounts" data-panel hidden>
+  <div class="heading">
+    <div>
+      <h2>User accounts</h2>
+      <p>Create accounts or change who can sign in.</p>
+    </div>
+    <button type="button" data-open="new-user">New account</button>
+  </div>
+  <div id="account-list"></div>
+</section>
+<!-- endpart -->
+
+<!-- part: new-user -->
+<dialog id="new-user" aria-labelledby="new-user-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="new-user-title">Create an account</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <form method="post" class="entry" id="new-user-form">
+    <label
+      >Full name<input
+        type="text"
+        name="name"
+        required
+        maxlength="100"
+        autocomplete="name" /></label
+    ><label
+      >Email address<input
+        type="email"
+        name="email"
+        required
+        maxlength="150"
+        autocomplete="email" /></label
+    ><label
+      >District<select name="district" required data-district></select></label
+    ><label
+      >Contact phone<input
+        type="tel"
+        name="phone"
+        required
+        maxlength="20"
+        autocomplete="tel"
+        placeholder="e.g. 0771234567" /></label
+    ><label
+      >Password<input
+        type="password"
+        name="password"
+        required
+        minlength="10"
+        maxlength="72"
+        autocomplete="new-password" /></label
+    ><label
+      >Role<select name="role" required>
+        <option>Farmer</option>
+        <option>Supplier</option>
+        <option value="AgricultureOfficer">Agriculture officer</option>
+        <option value="Administrator">Administrator</option>
+      </select></label
+    >
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Create account</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->
+
+<!-- part: account-status -->
+<dialog id="account-status" aria-labelledby="account-status-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="account-status-title">Change account status</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <form method="post" class="entry" id="account-status-form">
+    <p id="account-detail" class="wide note"></p>
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Update account</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->
+
+<!-- part: edit-user -->
+<dialog id="edit-user" aria-labelledby="edit-user-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="edit-user-title">Edit account details</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <form method="post" class="entry" id="edit-user-form">
+    <label
+      >Full name<input
+        type="text"
+        name="name"
+        required
+        maxlength="100"
+        autocomplete="name" /></label
+    ><label
+      >Email address<input
+        type="email"
+        name="email"
+        required
+        maxlength="150"
+        autocomplete="email" /></label
+    ><label
+      >District<select name="district" required data-district></select></label
+    ><label
+      >Contact phone<input
+        type="tel"
+        name="phone"
+        required
+        maxlength="20"
+        autocomplete="tel"
+        placeholder="e.g. 0771234567" /></label
+    ><label
+      >Role<select name="role" required>
+        <option value="Farmer">Farmer</option>
+        <option value="Supplier">Supplier</option>
+        <option value="AgricultureOfficer">Agriculture officer</option>
+        <option value="Administrator">Administrator</option>
+      </select></label
+    >
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Save changes</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->

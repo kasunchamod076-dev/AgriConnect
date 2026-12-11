@@ -1,0 +1,37 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assigned farmers · AgriConnect</title>
+    <link rel="icon" href="/Assets/images/logo/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/CSS/main.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- include: Shared/layout.html#member-header -->
+    <main class="wrap" id="main">
+      <p id="notice" role="status" aria-live="polite" hidden></p>
+      <section class="mast">
+        <p class="eyebrow">Stakeholder workspace</p>
+        <h1>Assigned farmers</h1>
+        <p>
+          Farmers whose supply requests were assigned to you. Account management
+          stays with the administrator.
+        </p>
+      </section>
+      <div class="tools">
+        <a href="/HTML/Officer/dashboard.html">Back to dashboard</a
+        ><button type="button" id="refresh" class="light">Refresh</button>
+      </div>
+      <p class="meta" id="identity"></p>
+      <div class="heading">
+        <h2>My assigned farmers</h2>
+        <a href="/HTML/Officer/verify-farmers.html">Review assigned requests</a>
+      </div>
+      <div id="assigned-farmers"></div>
+    </main>
+    <!-- include: Shared/layout.html#footer -->
+    <script type="module" src="/JavaScript/officer/officer.js"></script>
+  </body>
+</html>

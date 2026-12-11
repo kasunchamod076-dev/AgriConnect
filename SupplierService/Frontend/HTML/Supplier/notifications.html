@@ -1,0 +1,54 @@
+﻿<!-- page: Supplier/dashboard.html -->
+<!-- Supplier workspace: the original inbox, new-quote markup. Edit this file once for both entry points. -->
+
+<!-- part: inbox -->
+<section id="inbox" aria-label="Regional inbox" data-panel>
+  <div class="heading">
+    <div>
+      <h2>Regional inbox</h2>
+      <p>
+        Open supply requests in your district. This inbox refreshes every 30
+        seconds.
+      </p>
+    </div>
+  </div>
+  <div id="inbox-list" class="stack"></div>
+</section>
+<!-- endpart -->
+
+<!-- part: new-quote -->
+<dialog id="new-quote" aria-labelledby="new-quote-title">
+  <div class="dialog-head">
+    <div>
+      <p class="eyebrow">Field desk</p>
+      <h2 id="new-quote-title">Prepare quotation</h2>
+    </div>
+    <button type="button" class="icon-button" data-close aria-label="Close">
+      ×
+    </button>
+  </div>
+  <p class="muted">
+    Choose an owned stock line that covers the full requested quantity.
+  </p>
+  <form method="post" class="entry" id="new-quote-form">
+    <div class="wide note" id="quote-request"></div>
+    <label>Matching stock<select name="inventoryId" required></select></label
+    ><label
+      >Unit price (LKR)<input
+        type="number"
+        name="unitPrice"
+        required
+        min="0.01"
+        max="1000000"
+        step="0.01" /></label
+    ><label
+      >Estimated delivery<input type="date" name="estimatedDelivery" required
+    /></label>
+    <p class="error wide" role="alert"></p>
+    <div class="actions wide">
+      <button type="button" class="light" data-close>Cancel</button
+      ><button type="submit">Send quotation</button>
+    </div>
+  </form>
+</dialog>
+<!-- endpart -->
