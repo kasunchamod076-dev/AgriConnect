@@ -162,6 +162,15 @@ If you clone/download the repository after all 4 members have pushed their folde
    - **Cause:** Cached `bin/` or `obj/` folders copied from another machine with different NuGet cache paths.
    - **Fix:** Delete `bin/` and `obj/` inside each `<Service>/Backend/`, run `dotnet restore <Service>.slnx`, then `dotnet run`.
 
+8. **`dotnet tool restore` says `.config/dotnet-tools.json` came from another computer and might be blocked**
+   - **Cause:** Windows marks files downloaded from the internet with a security marker. The tool manifest is located at `<Service>/Backend/.config/dotnet-tools.json` (for example, `SupplierService/Backend/.config/dotnet-tools.json`).
+   - **Fix (PowerShell):** If the repository is from a source you trust, open a PowerShell terminal in the service `Backend` folder and run:
+     ```powershell
+     Unblock-File -LiteralPath ".config\dotnet-tools.json"
+     dotnet tool restore
+     ```
+   - This removes the downloaded-file marker from that manifest; it does not change the JSON contents. Do not unblock files from sources you do not trust.
+
 ---
 
 ## Additional platform notes
